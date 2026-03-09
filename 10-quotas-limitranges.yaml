@@ -1,0 +1,61 @@
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: rq
+  namespace: team-a
+spec:
+  hard:
+    pods: "5"
+    requests.cpu: "1"
+    requests.memory: 2Gi
+    limits.cpu: "2"
+    limits.memory: 4Gi
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: lr
+  namespace: team-a
+spec:
+  limits:
+  - type: Container
+    defaultRequest:
+      cpu: 100m
+      memory: 128Mi
+    default:
+      cpu: 200m
+      memory: 256Mi
+    max:
+      cpu: "500m"
+      memory: 512Mi
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: rq
+  namespace: team-b
+spec:
+  hard:
+    pods: "5"
+    requests.cpu: "1"
+    requests.memory: 2Gi
+    limits.cpu: "2"
+    limits.memory: 4Gi
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: lr
+  namespace: team-b
+spec:
+  limits:
+  - type: Container
+    defaultRequest:
+      cpu: 100m
+      memory: 128Mi
+    default:
+      cpu: 200m
+      memory: 256Mi
+    max:
+      cpu: "500m"
+      memory: 512Mi
